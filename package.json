@@ -1,0 +1,17 @@
+{
+  "name": "hacksp-status",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply hacksp-status --local && wrangler dev --test-scheduled",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "test:phone": "node test/phone-check.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.174.0"
+  }
+}

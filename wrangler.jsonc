@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hacksp-status",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "public" },
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "routes": [{ "pattern": "status.hacksp.org", "custom_domain": true }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hacksp-status",
+      "database_id": "8ac4a56f-5c41-43e2-8fc5-cbd596252f56"
+    }
+  ],
+  // Public, read-only list of the incidents published from the admin panel.
+  "vars": { "INCIDENTS_URL": "https://api.hacksp.org/api/status/incidents" },
+  "observability": { "enabled": true }
+}
